@@ -1,5 +1,7 @@
 # PancreaPredict AI
 
+**Try it online:** https://pancreapredict-hanan.streamlit.app
+
 Scores the risk of pancreatic cancer from proteins in a urine sample, with a dashboard that explains each score.
 
 **This is a student research prototype. It is not a medical device and must not be used for diagnosis.**

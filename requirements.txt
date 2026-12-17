@@ -1,5 +1,7 @@
-streamlit
-pandas
-plotly
+streamlit>=1.50
+pandas>=2.2
+plotly>=5.20
 joblib
-scikit-learn
+numpy
+# models.joblib was saved with scikit-learn 1.9
+scikit-learn>=1.9,<1.10

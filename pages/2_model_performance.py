@@ -55,10 +55,10 @@ with col_left:
 with col_right:
     st.subheader("Confusion Matrix")
     cm_dict = {
-        "Random Forest": [[28, 6, 3], [10, 26, 5], [0, 3, 37]],
-        "Logistic Regression": [[30, 6, 1], [19, 16, 6], [4, 2, 34]],
-        "SVM": [[32, 3, 2], [14, 19, 8], [4, 3, 33]],
-        "KNN": [[27, 7, 3], [15, 19, 7], [5, 5, 30]],
+        "Random Forest": [[26, 8, 3], [10, 26, 5], [0, 3, 37]],
+        "Logistic Regression": [[30, 4, 3], [19, 16, 6], [3, 3, 34]],
+        "SVM": [[32, 3, 2], [19, 15, 7], [4, 3, 33]],
+        "KNN": [[27, 7, 3], [18, 18, 5], [5, 5, 30]],
         "Decision Tree": [[24, 11, 2], [18, 16, 7], [4, 5, 31]]
     }
     selected_model = st.selectbox("Select Model:", list(cm_dict.keys()))

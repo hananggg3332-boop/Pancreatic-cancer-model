@@ -42,7 +42,7 @@ with st.form("prediction_form"):
 if submitted:
     input_df = pd.DataFrame([{
         "age": age,
-        "sex": sex,
+        "sex": 1 if sex == "M" else 0,  # same coding as in training
         "plasma_CA19_9": plasma_ca19_9,
         "creatinine": creatinine,
         "LYVE1": lyve1,
@@ -51,13 +51,8 @@ if submitted:
         "REG1A": reg1a
     }])
 
-    try:
-        pred = model.predict(input_df)[0]
-        probs = model.predict_proba(input_df)[0]
-    except Exception:
-        input_df["sex"] = 1 if sex == "M" else 0
-        pred = model.predict(input_df)[0]
-        probs = model.predict_proba(input_df)[0]
+    pred = model.predict(input_df)[0]
+    probs = model.predict_proba(input_df)[0]
 
     label_map = {1: "Healthy (Control)", 2: "Benign Disease", 3: "Pancreatic Cancer"}
     color_map = {1: "#10B981", 2: "#F59E0B", 3: "#EF4444"}

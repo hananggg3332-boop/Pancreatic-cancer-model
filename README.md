@@ -1,6 +1,6 @@
 # PancreaPredict AI
 
-**Try it online:** https://pancreapredict-hanan.streamlit.app
+**Try it online:** https://pancreapredict-hanan.streamlit.app ([العربية](https://pancreapredict-hanan.streamlit.app/?lang=ar))
 
 Scores the risk of pancreatic cancer from proteins in a urine sample, with a dashboard that explains each score.
 

@@ -1,6 +1,9 @@
 """PancreaPredict AI. Run:  streamlit run app.py"""
 import streamlit as st
 
+from common import AR_FONT
+from lang import setup, t
+
 st.set_page_config(page_title="PancreaPredict AI", page_icon="🎗️", layout="wide")
 st.markdown("""<style>
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap');
@@ -19,13 +22,14 @@ h2, h3 { letter-spacing: -.01em; color: #7A1248; }
 .scale .level span { position: absolute; top: 34px; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: .86rem; color: #6B5160; }
 .scale .you { position: absolute; top: 5px; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: #fff; border: 8px solid #33202A; }
 </style>""", unsafe_allow_html=True)
+setup(AR_FONT, ".scale { direction: ltr; } h1 { line-height: 1.4 !important; }", keep=("in_", "marker"))
 
 page = st.navigation([
-    st.Page("views/check.py", title="Check a sample", default=True),
-    st.Page("views/performance.py", title="How good is it"),
-    st.Page("views/patients.py", title="The patients"),
-    st.Page("views/about.py", title="About the project"),
+    st.Page("views/check.py", title=t("Check a sample", "فحص عينة"), default=True),
+    st.Page("views/performance.py", title=t("How good is it", "دقة النموذج")),
+    st.Page("views/patients.py", title=t("The patients", "المرضى")),
+    st.Page("views/about.py", title=t("About the project", "عن المشروع")),
 ], position="top")
 page.run()
 st.divider()
-st.caption("Student research prototype. It is not a medical device. Never use it to diagnose anyone or to delay seeing a doctor.")
+st.caption(t("Student research prototype. It is not a medical device. Never use it to diagnose anyone or to delay seeing a doctor.", "نموذج بحثي لطلاب، وليس جهازًا طبيًا. لا تستخدمه لتشخيص أي شخص أو لتأجيل زيارة الطبيب."))
